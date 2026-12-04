@@ -1,7 +1,9 @@
 #include <iostream>
-#include "storage/placeholder.hpp"
+
+#include "storage/kv_store.hpp"
 
 int main() {
-    std::cout << "Starting " << kv::server_banner() << "\n";
-    return 0;
+  kv::kv_store store;
+  std::cout << "mini-kv initialized (keys: " << store.size() << ")\n";
+  return 0;
 }

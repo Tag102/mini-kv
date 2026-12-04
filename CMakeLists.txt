@@ -29,7 +29,7 @@ endif()
 
 
 add_library(kv_core
-    src/storage/placeholder.cpp
+    src/storage/kv_store.cpp
 )
 target_include_directories(kv_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(kv_core PUBLIC project_warnings project_sanitizers)
@@ -43,11 +43,12 @@ if(BUILD_TESTING)
     FetchContent_Declare(
         googletest
         URL https://github.com/google/googletest/archive/refs/tags/v1.15.2.zip
+        DOWNLOAD_EXTRACT_TIMESTAMP TRUE
     )
     FetchContent_MakeAvailable(googletest)
 
     add_executable(mini_kv_tests
-        tests/test_sanity.cpp
+        tests/test_kv_store.cpp
     )
     target_link_libraries(mini_kv_tests PRIVATE kv_core GTest::gtest_main)
 
